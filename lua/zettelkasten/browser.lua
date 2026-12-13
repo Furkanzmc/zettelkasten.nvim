@@ -112,7 +112,11 @@ local function get_note_information(file_path, id_config)
     end
 
     local file = io.open(file_path, "r")
+    if file == nil then
+        return nil
+    end
     if file:read(0) == nil then
+        file:close()
         return nil
     end
 
@@ -163,6 +167,7 @@ local function get_note_information(file_path, id_config)
         ::continue::
     end
 
+    file:close()
     s_note_cache_with_file_path[file_path] = info
     s_note_cache_with_id[info.id] = info
     return info
@@ -192,14 +197,14 @@ function M.get_notes()
     local files = get_files(folder, cfg.filename_pattern)
     local all_notes = {}
     for _, file in ipairs(files) do
-        table.insert(
-            all_notes,
-            get_note_information(file, {
-                id_pattern = cfg.id_pattern,
-                title_pattern = cfg.title_pattern,
-                id_inference_location = cfg.id_inference_location,
-            })
-        )
+        local note = get_note_information(file, {
+            id_pattern = cfg.id_pattern,
+            title_pattern = cfg.title_pattern,
+            id_inference_location = cfg.id_inference_location,
+        })
+        if note ~= nil then
+            table.insert(all_notes, note)
+        end
     end
 
     for _, note in ipairs(all_notes) do

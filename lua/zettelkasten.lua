@@ -52,14 +52,19 @@ local function read_note(file_path, line_count)
     end
 
     local lines = {}
-    for line in io.lines(file_path) do
-        line, _ = string.gsub(line, "\r", "")
+    while true do
+        local line = file:read("*line")
+        if line == nil then
+            break
+        end
+        line = string.gsub(line, "\r", "")
         table.insert(lines, line)
         if line_count > 0 and #lines == line_count then
             break
         end
     end
 
+    file:close()
     return lines
 end
 
