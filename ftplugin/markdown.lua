@@ -8,9 +8,7 @@ if vim.opt_local.completefunc:get() == "" then
     vim.opt_local.completefunc = "v:lua.zettelkasten.completefunc"
 end
 
-vim.opt.isfname:append(":")
 vim.opt.isfname:append("-")
-vim.opt_local.iskeyword:append(":")
 vim.opt_local.iskeyword:append("-")
 vim.opt_local.suffixesadd:append(".md")
 vim.opt_local.errorformat = "%f:%l: %m"
